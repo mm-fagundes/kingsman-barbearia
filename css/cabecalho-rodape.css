@@ -1,0 +1,26 @@
+header { position: fixed; top: 0; left: 0; right: 0; height: 73px; z-index: 10; background: #121212; border-bottom: 1px solid var(--linha); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+.marca { font: 400 1.3rem/1.2 Caslon, Georgia, serif; }
+nav { display: flex; gap: 28px; align-items: center; font-size: .93rem; white-space: nowrap; }
+nav a:hover, footer a:hover { color: var(--ouro); }
+nav .btn { padding: 8px 18px; }
+nav .btn:hover { color: #121212; }
+.agm { display: none; }
+.menu { display: none; background: none; border: 1px solid var(--linha); color: var(--txt); font: inherit; padding: 6px 14px; border-radius: 4px; }
+
+footer { border-top: 1px solid var(--linha); background: #0c0c0c; padding-top: 56px; font-size: .92rem; color: var(--suave); }
+.cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 40px; }
+.cols h3 { color: var(--txt); font-size: 1.05rem; margin-bottom: 12px; }
+.cols a { display: block; padding-block: 2px; }
+.cols img { width: 170px; mix-blend-mode: lighten; }
+.base { border-top: 1px solid var(--linha); padding-block: 20px; font-size: .85rem; }
+
+@media (max-width: 960px) {
+  .menu { display: block; }
+  .agm { display: block; margin-left: auto; padding: 6px 14px; }
+  .nav { gap: 10px; }
+  .marca { font-size: 1.05rem; }
+  nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 18px; padding: 24px; background: var(--bg); border-bottom: 1px solid var(--linha); }
+  nav.aberto { display: flex; }
+  .cols { grid-template-columns: 1fr 1fr; }
+}
