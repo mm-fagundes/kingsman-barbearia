@@ -22,6 +22,12 @@
 .selo-k .de-giz { fill: #141414; }
 @keyframes girar { to { rotate: 360deg; } }
 
+.scroll-cue { grid-column: 1 / -1; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: -30px; color: var(--suave); font-size: .68rem; letter-spacing: .2em; line-height: 1; text-transform: uppercase; opacity: .78; transition: color .25s, opacity .25s; }
+.scroll-cue i { display: block; width: 17px; height: 17px; border-right: 1px solid var(--ouro); border-bottom: 1px solid var(--ouro); rotate: 45deg; animation: indicar-rolagem 2.2s ease-in-out infinite; }
+.scroll-cue:hover { color: var(--ouro); opacity: 1; }
+.scroll-cue:hover i { animation-play-state: paused; }
+@keyframes indicar-rolagem { 0%, 100% { translate: 0 -3px; opacity: .45; } 50% { translate: 0 4px; opacity: 1; } }
+
 .faixa { border-block: 1px solid #e3cb3d66; overflow: hidden; white-space: nowrap; }
 .faixa > div { display: flex; align-items: center; width: max-content; gap: 34px; padding-block: 16px; animation: correr 40s linear infinite; }
 .faixa span { font: 400 1.5rem Oranienbaum, serif; letter-spacing: .3em; text-transform: uppercase; }
@@ -80,21 +86,27 @@ li.on label { color: var(--ouro); }
 .est { color: var(--ouro); letter-spacing: 3px; }
 
 /* ---------- Horários e agendamento ---------- */
-.enfeite { display: block; width: 210px; margin-bottom: 26px; }
-#agendar .intro { margin-bottom: 28px; }
-#agendar dl { display: grid; grid-template-columns: 1fr auto; margin-top: 28px; }
-#agendar dt, #agendar dd { padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.agenda { width: min(1460px, 100% - 52px); }
+.agenda-emblema { display: grid; place-items: center; width: 240px; margin: 0 auto 82px; }
+.agenda-emblema .emblema-k { display: block; width: 100%; }
+#agendar .duas { gap: clamp(48px, 7.4vw, 112px); }
+#agendar h2 { font-size: clamp(2.8rem, 5vw, 4.5rem); letter-spacing: .1em; }
+#agendar .intro { margin: 20px 0 46px; max-width: 34ch; font-size: 1.35rem; line-height: 1.55; }
+#agendar dl { display: grid; grid-template-columns: 1fr auto; margin-top: 8px; }
+#agendar dt, #agendar dd { padding: 22px 0; border-bottom: 1px solid var(--linha); font-size: 1.35rem; line-height: 1.35; }
 #agendar dd { text-align: right; padding-left: 16px; }
 #agendar .hoje, #agendar .hoje + dd { font-weight: 600; color: var(--acento); border-color: var(--acento); }
-#agendar form { display: grid; gap: 24px; }
-fieldset { border: 0; }
-legend { font-size: 1.3rem; margin-bottom: 10px; }
-.fichas { display: flex; flex-wrap: wrap; gap: 8px; }
-.fichas input { position: absolute; opacity: 0; }
-.fichas span { display: block; padding: 9px 18px; border: 1px solid var(--linha); cursor: pointer; transition: background .2s, color .2s, translate .2s; }
-.fichas span:hover { translate: 0 -2px; }
-.fichas input:checked + span { background: #141414; color: var(--ouro); border-color: #141414; }
-.fichas input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
+#agendar form { display: grid; gap: 34px; }
+#agendar fieldset { border: 0; }
+#agendar legend { font-size: 2rem; margin-bottom: 14px; }
+#agendar .fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+#agendar .fichas label { min-width: 0; }
+#agendar .fichas input { position: absolute; opacity: 0; }
+#agendar .fichas span { display: grid; min-height: 68px; place-items: center; padding: 10px 12px; border: 1px solid var(--linha); cursor: pointer; text-align: center; font-size: 1.2rem; line-height: 1.2; transition: background .2s, color .2s, translate .2s, border-color .2s; }
+#agendar .fichas span:hover { translate: 0 -2px; border-color: var(--acento); }
+#agendar .fichas input:checked + span { background: #141414; color: var(--ouro); border-color: #141414; }
+#agendar .fichas input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
+#agendar form > .btn { justify-self: start; }
 
 /* ---------- Localização ---------- */
 address { font-style: normal; margin: 26px 0 20px; color: var(--suave); }
@@ -104,6 +116,7 @@ address { font-style: normal; margin: 26px 0 20px; color: var(--suave); }
 @media (max-width: 860px) {
   #topo { padding-top: 100px; }
   .hero { grid-template-columns: 1fr; gap: 64px; padding-bottom: 64px; }
+  .scroll-cue { margin-top: -14px; }
   .vitrine { width: min(320px, 82%); }
   .selo { left: -30px; width: 110px; height: 110px; }
   .selo-k { inset: 31px; width: 48px; height: 48px; }
@@ -114,4 +127,11 @@ address { font-style: normal; margin: 26px 0 20px; color: var(--suave); }
   .trilho { grid-auto-columns: 86%; }
   .setas { display: none; }
   .mapa { height: 300px; }
+  .agenda { width: min(100% - 40px, 620px); }
+  .agenda-emblema { width: min(200px, 60vw); margin-bottom: 54px; }
+  #agendar h2 { font-size: clamp(2.5rem, 12vw, 3.8rem); }
+  #agendar .intro { font-size: 1.1rem; margin-bottom: 32px; }
+  #agendar dt, #agendar dd { font-size: 1.1rem; }
+  #agendar legend { font-size: 1.7rem; }
+  #agendar .fichas span { min-height: 58px; font-size: 1rem; }
 }

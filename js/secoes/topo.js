@@ -21,6 +21,10 @@ SECOES.topo = {
           ${desenho(["k"], "200 292 50 50", "selo-k")}
         </div>
       </div>
+      <a class="scroll-cue" href="#estilos" aria-label="Rolar para ver nossos estilos">
+        <span>Role para explorar</span>
+        <i aria-hidden="true"></i>
+      </a>
     </div>
     <div class="faixa" aria-hidden="true">
       <div>${"<span>Cabelo</span><i></i><span>Barba</span><i></i><span>Sobrancelha</span><i></i>".repeat(6)}</div>

@@ -63,6 +63,7 @@ function revelar(calmo) {
   observar(".bloco:not(#topo) h2, .intro, .cardapio li, .topo, .trilho, .duas > *, .assinatura, .cols > div", "rev");
   observar(".gal figure", "navalha");
   observar(".floreio", "abrir");
+  observar(".agenda-emblema .emblema-k", "rev");
 }
 
 // Barra de progresso, cabeçalho compacto, link ativo, parallax e botão flutuante.
