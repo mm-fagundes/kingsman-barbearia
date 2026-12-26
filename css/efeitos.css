@@ -1,5 +1,5 @@
 /* Abertura: a logo se desenha */
-.abertura { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #141414; cursor: pointer; transition: translate .8s cubic-bezier(.7, 0, .2, 1); }
+.abertura { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--carvao); cursor: pointer; transition: translate .8s cubic-bezier(.7, 0, .2, 1); }
 .abertura.saindo { translate: 0 -100%; }
 .logo-abertura { width: min(440px, 84vw); }
 .abertura .traco { fill: none; stroke-width: .7; stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenhar 1.5s ease forwards; }
@@ -20,7 +20,7 @@
 /* Botão que acompanha a rolagem */
 .flutuante { position: fixed; z-index: 9; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); translate: 0 160%; visibility: hidden; transition: translate .4s, visibility .4s; }
 .flutuante.visivel { translate: 0; visibility: visible; }
-.flutuante .btn { box-shadow: 0 0 0 1px #141414, 0 8px 24px #0008; }
+.flutuante .btn { box-shadow: 0 0 0 1px var(--carvao), 0 8px 24px #0008; }
 @media (max-width: 860px) {
   .flutuante { left: 20px; }
   .flutuante .btn { display: block; }

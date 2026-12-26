@@ -1,5 +1,5 @@
-header { position: fixed; inset: 0 0 auto 0; z-index: 10; background: linear-gradient(#141414, #14141400); transition: background .3s; }
-header.compacto { background: #141414f5; }
+header { position: fixed; inset: 0 0 auto 0; z-index: 10; background: linear-gradient(var(--carvao), #18171600); transition: background .3s; }
+header.compacto { background: #181716f5; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 84px; transition: height .3s; }
 .compacto .nav { height: 64px; }
 .marca { display: flex; align-items: center; gap: 14px; font: 400 1.15rem Oranienbaum, serif; letter-spacing: .18em; text-transform: uppercase; }
@@ -13,7 +13,7 @@ nav .btn { padding: 8px 18px; }
 .menu { display: none; background: none; border: 1px solid var(--linha); color: var(--giz); font: inherit; padding: 6px 14px; }
 .progresso { height: 2px; background: var(--ouro); transform: scaleX(0); transform-origin: left; }
 
-footer { background: #0e0e0e; padding-top: 72px; font-size: .92rem; color: var(--suave); }
+footer { background: #151514; padding-top: 72px; font-size: .92rem; color: var(--suave); }
 .assinatura { display: flex; justify-content: center; padding-bottom: 56px; }
 .logo-rodape { width: min(300px, 80%); }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-bottom: 40px; border-top: 1px solid var(--linha); padding-top: 40px; }
@@ -27,7 +27,7 @@ footer { background: #0e0e0e; padding-top: 72px; font-size: .92rem; color: var(-
   .agm { display: block; margin-left: auto; padding: 6px 14px; }
   .nav { gap: 10px; }
   .marca span { display: none; }
-  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 18px; padding: 24px; background: #141414; border-bottom: 1px solid var(--ouro); }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 18px; padding: 24px; background: var(--carvao); border-bottom: 1px solid var(--ouro); }
   nav.aberto { display: flex; }
   .cols { grid-template-columns: 1fr; }
 }
