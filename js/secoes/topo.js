@@ -7,7 +7,7 @@ SECOES.topo = {
         <p>${topo.texto}</p>
         <div class="acoes">
           ${botaoWhatsApp()}
-          <a class="sec" href="#trabalhos">Ver trabalhos</a>
+          <a class="sec" href="#estilos">Ver estilos</a>
         </div>
         <p class="status"></p>
       </div>

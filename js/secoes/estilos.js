@@ -1,13 +1,13 @@
-SECOES.trabalhos = {
-  menu: "Trabalhos",
+SECOES.estilos = {
+  menu: "Estilos",
 
-  render: ({ trabalhos }) => `
+  render: ({ estilos }) => `
     <div class="w">
       ${floreio()}
-      <h2>Trabalhos</h2>
+      <h2>Estilos</h2>
       <p class="intro">Toque numa foto para ver de perto e pedir o mesmo corte.</p>
       <div class="gal">
-        ${trabalhos.map((t) => `
+        ${estilos.map((t) => `
           <figure>
             <button type="button" class="ampliar" aria-label="Ampliar ${t.nome}">
               <img src="${t.foto}" alt="Corte ${t.nome.toLowerCase()}">
@@ -20,7 +20,7 @@ SECOES.trabalhos = {
       </div>
     </div>`,
 
-  iniciar(secao, { trabalhos }) {
+  iniciar(secao, { estilos }) {
     const janela = document.createElement("dialog");
     janela.className = "lupa";
     janela.setAttribute("aria-label", "Foto ampliada");
@@ -37,8 +37,8 @@ SECOES.trabalhos = {
 
     let atual = 0;
     const mostrar = (i) => {
-      atual = (i + trabalhos.length) % trabalhos.length;
-      const t = trabalhos[atual];
+      atual = (i + estilos.length) % estilos.length;
+      const t = estilos[atual];
       janela.querySelector("img").src = t.foto;
       janela.querySelector("img").alt = `Corte ${t.nome.toLowerCase()}`;
       janela.querySelector("p").textContent = t.nome;

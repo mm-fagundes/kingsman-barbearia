@@ -4,7 +4,7 @@ const CONFIG = {
   // Fundos disponíveis: "escuro", "grafite", "claro" e "dourado".
   secoes: [
     { nome: "topo",       fundo: "escuro" },
-    { nome: "trabalhos",  fundo: "grafite" },
+    { nome: "estilos",    fundo: "grafite" },
     { nome: "precos",     fundo: "claro" },
     { nome: "avaliacoes", fundo: "dourado" },
     { nome: "agendar",    fundo: "claro" },
@@ -22,17 +22,17 @@ const CONFIG = {
     foto: "img/fachada.jpg",
   },
 
-  trabalhos: [
-    { nome: "Degradê com barba",    foto: "img/corte-degrade-barba.jpg" },
-    { nome: "Social penteado",      foto: "img/corte-social.jpg" },
-    { nome: "Degradê texturizado",  foto: "img/corte-degrade-texturizado.jpg" },
-    { nome: "Degradê alto",         foto: "img/corte-degrade-alto.jpg" },
+  estilos: [
+    { nome: "Low Fade",                foto: "img/cortes/low-fade.jpeg" },
+    { nome: "Mid Fade",                foto: "img/cortes/mid-fade.jpeg" },
+    { nome: "Social + Barba Italiana", foto: "img/cortes/social+barba_italiana.jpeg" },
+    { nome: "Infantil Clássico",       foto: "img/cortes/infantil-classico.jpeg" },
   ],
 
   precos: [
-    { nome: "Corte",         valor: 45 },
-    { nome: "Barba",         valor: 45 },
-    { nome: "Corte + barba", valor: 80 },
+    { nome: "Corte",         valor: 40 },
+    { nome: "Barba",         valor: 40 },
+    { nome: "Corte + barba", valor: 70 },
     { nome: "Sobrancelha",   valor: 20 },
   ],
   // Ao marcar os itens separados, o site troca pelo combo.

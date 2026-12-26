@@ -28,8 +28,8 @@
 .faixa i { width: 9px; height: 9px; background: var(--ouro); rotate: 45deg; }
 @keyframes correr { to { transform: translateX(-50%); } }
 
-/* ---------- Trabalhos ---------- */
-#trabalhos .floreio, #trabalhos .intro, #trabalhos h2 { margin-inline: auto; text-align: center; }
+/* ---------- Estilos ---------- */
+#estilos .floreio, #estilos .intro, #estilos h2 { margin-inline: auto; text-align: center; }
 .gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 60px; padding-bottom: 40px; }
 .gal figure:nth-child(even) { translate: 0 40px; }
 .ampliar { display: block; width: 100%; border: 0; background: none; cursor: zoom-in; outline: 1px solid #e3cb3d77; outline-offset: 8px; transition: outline-offset .3s, outline-color .3s, clip-path 1s cubic-bezier(.7, 0, .2, 1); transition-delay: inherit; }
