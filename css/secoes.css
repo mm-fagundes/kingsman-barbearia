@@ -54,18 +54,31 @@
 @keyframes surgir { from { opacity: 0; scale: .94; } }
 
 /* ---------- Tabela de preços: um cardápio de barbearia ---------- */
-.cardapio { max-width: 680px; margin: auto; padding: 56px 48px; text-align: center; background: var(--carvao); color: var(--giz); --txt: #f4f0e4; --acento: #ddc06a; --suave: #b0a794; border: 1px solid var(--ouro); outline: 1px solid var(--carvao); outline-offset: 10px; }
-.cardapio .floreio, .cardapio .intro { margin-inline: auto; }
-.cardapio h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.precos { display: grid; grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr); gap: clamp(52px, 8vw, 120px); align-items: start; }
+.precos-intro { position: relative; padding: 0 0 28px; }
+.precos-emblema { display: block; width: 210px; margin-bottom: 30px; }
+.precos-emblema .de-ouro { fill: var(--acento); }
+.precos-kicker { color: var(--acento); font-size: .72rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+.precos-intro h2 { max-width: 8ch; margin-top: 14px; }
+.precos-intro .intro { max-width: 30ch; margin-top: 22px; font-size: 1.12rem; }
+.precos-nota { display: flex; align-items: center; gap: 16px; margin-top: 58px; color: var(--suave); font: 400 1.25rem/1.35 Oranienbaum, serif; }
+.precos-nota p { max-width: 18ch; }
+.precos-nota-linha { display: block; width: 42px; height: 1px; flex: none; background: var(--acento); }
+.cardapio { max-width: none; margin: 0; padding: 24px 0 0; text-align: left; background: none; color: inherit; border: 0; border-top: 1px solid var(--acento); outline: 0; }
+.cardapio-cabecalho { display: flex; justify-content: space-between; padding: 0 4px 14px; color: var(--suave); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
 .cardapio ul { list-style: none; margin-top: 34px; }
-.cardapio label { display: flex; align-items: center; gap: 16px; padding: 16px 4px; cursor: pointer; font: 400 1.4rem Oranienbaum, serif; text-align: left; transition: color .25s, padding .25s; }
+.cardapio ul { margin-top: 0; }
+.cardapio li { padding-inline: 14px; transition: background .25s, color .25s; }
+.cardapio label { display: flex; align-items: center; gap: 16px; padding: 19px 4px; cursor: pointer; font: 400 1.4rem Oranienbaum, serif; text-align: left; transition: color .25s, padding .25s; }
 .cardapio label:hover { padding-inline: 12px; }
 .cardapio input { appearance: none; flex: none; width: 13px; height: 13px; border: 1px solid var(--ouro); rotate: 45deg; transition: background .25s, box-shadow .25s; cursor: pointer; }
 .cardapio input:checked { background: var(--ouro); box-shadow: 0 0 0 4px #ddc06a30; }
-.pontos { flex: 1; min-width: 12px; border-bottom: 2px dotted #ffffff38; }
-.valor { color: var(--ouro); white-space: nowrap; }
-li.on label { color: var(--ouro); }
-.soma { display: grid; gap: 8px; margin-top: 30px; padding-top: 24px; border-top: 1px solid #ddc06a50; }
+.pontos { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--linha); }
+.valor { color: var(--acento); white-space: nowrap; }
+.cardapio li.on { background: var(--carvao); }
+.cardapio li.on label { color: var(--giz); }
+.cardapio li.on .valor { color: var(--ouro); }
+.soma { display: grid; gap: 8px; margin-top: 26px; padding-top: 24px; border-top: 1px solid #ddc06a50; }
 .resumo { color: var(--suave); font-size: .9rem; }
 .total { font: 400 3.4rem/1.1 Oranienbaum, serif; font-variant-numeric: tabular-nums; }
 
@@ -124,6 +137,12 @@ address { font-style: normal; margin: 26px 0 20px; color: var(--suave); }
   .gal figure:nth-child(even) { translate: 0 28px; }
   .cardapio { padding: 40px 18px; }
   .cardapio label { font-size: 1.2rem; gap: 12px; }
+  .precos { grid-template-columns: 1fr; gap: 34px; }
+  .precos-intro { padding-bottom: 0; }
+  .precos-emblema { width: 160px; margin-bottom: 28px; }
+  .precos-intro h2 { max-width: none; }
+  .precos-nota { margin-top: 32px; }
+  .cardapio { padding-inline: 0; }
   .trilho { grid-auto-columns: 86%; }
   .setas { display: none; }
   .mapa { height: 300px; }

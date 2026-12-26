@@ -61,6 +61,7 @@ function revelar(calmo) {
   const observar = (seletor, classe) =>
     document.querySelectorAll(seletor).forEach((el) => { el.classList.add(classe); observador.observe(el); });
   observar(".bloco:not(#topo) h2, .intro, .cardapio li, .topo, .trilho, .duas > *, .assinatura, .cols > div", "rev");
+  observar(".precos-emblema, .precos-kicker, .precos-nota, .cardapio-cabecalho, .cardapio", "rev");
   observar(".gal figure", "navalha");
   observar(".floreio", "abrir");
   observar(".agenda-emblema .emblema-k", "rev");

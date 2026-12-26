@@ -18,10 +18,20 @@ SECOES.precos = {
 
   render: ({ precos }) => `
     <div class="w precos">
-      <div class="cardapio">
-        ${floreio()}
+      <div class="precos-intro">
+        ${emblema("precos-emblema")}
+        <p class="precos-kicker">Cuidado nos detalhes</p>
         <h2>Tabela de preços</h2>
-        <p class="intro">Toque nos serviços para somar e agendar.</p>
+        <div class="precos-nota">
+          <span class="precos-nota-linha"></span>
+          <p>Um bom corte começa antes da tesoura.</p>
+        </div>
+      </div>
+      <div class="cardapio">
+        <div class="cardapio-cabecalho">
+          <span>Serviço</span>
+          <span>Valor</span>
+        </div>
         <ul>
           ${precos.map((p) => `
             <li>
