@@ -9,11 +9,12 @@ function linksDoMenu() {
 function montarCabecalho(cabecalho) {
   cabecalho.innerHTML = `
     <div class="w nav">
-      <a class="marca" href="#topo">${CONFIG.nome}</a>
+      <a class="marca" href="#topo">${desenho(["k"], "200 292 50 50", "marca-k")}<span>${CONFIG.nome}</span></a>
       ${botaoWhatsApp("Agendar", "btn agm")}
       <button type="button" class="menu" aria-expanded="false">Menu</button>
       <nav>${linksDoMenu()}${botaoWhatsApp()}</nav>
-    </div>`;
+    </div>
+    <div class="progresso"></div>`;
 
   const botao = cabecalho.querySelector(".menu");
   const nav = cabecalho.querySelector("nav");
@@ -32,10 +33,10 @@ function montarCabecalho(cabecalho) {
 }
 
 function montarRodape(rodape) {
-  const { nome, logo, telefone, whatsapp, endereco } = CONFIG;
+  const { nome, telefone, whatsapp, endereco } = CONFIG;
   rodape.innerHTML = `
+    <div class="w assinatura">${logoCompleta("logo-rodape")}</div>
     <div class="w cols">
-      <div><img src="${logo}" alt="${nome}"></div>
       <div><h3>Navegação</h3>${linksDoMenu()}</div>
       <div>
         <h3>Contato</h3>

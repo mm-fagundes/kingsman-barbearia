@@ -17,7 +17,7 @@ for (const { nome, fundo } of CONFIG.secoes) {
 
 montarCabecalho(document.getElementById("cabecalho"));
 montarRodape(document.getElementById("rodape"));
-iniciarAnimacoes();
+iniciarEfeitos();
 
 // Como a página é montada por script, é preciso rolar até a âncora depois.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

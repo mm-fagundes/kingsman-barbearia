@@ -1,26 +1,41 @@
+// Faz o total "correr" até o novo valor.
+function contar(el, destino) {
+  const inicio = Number(el.dataset.valor || 0);
+  el.dataset.valor = destino;
+  const t0 = performance.now();
+  const passo = (t) => {
+    if (Number(el.dataset.valor) !== destino) return;
+    const k = Math.min(1, (t - t0) / 400);
+    el.textContent = dinheiro(Math.round(inicio + (destino - inicio) * (1 - (1 - k) ** 3)));
+    if (k < 1) requestAnimationFrame(passo);
+  };
+  el.textContent = dinheiro(inicio);
+  requestAnimationFrame(passo);
+}
+
 SECOES.precos = {
   menu: "Tabela de preços",
 
   render: ({ precos }) => `
     <div class="w precos">
-      <h2>Tabela de preços</h2>
-      <p class="intro">Toque nos serviços para somar e agendar.</p>
-      <div class="quadro">
-        <table>
-          <thead><tr><th scope="col">Serviço</th><th scope="col">Valor</th></tr></thead>
-          <tbody>
-            ${precos.map((p) => `
-              <tr>
-                <th scope="row"><label><input type="checkbox" value="${p.nome}"><span>${p.nome}</span></label></th>
-                <td>${dinheiro(p.valor)}</td>
-              </tr>`).join("")}
-          </tbody>
-        </table>
+      <div class="cardapio">
+        ${floreio()}
+        <h2>Tabela de preços</h2>
+        <p class="intro">Toque nos serviços para somar e agendar.</p>
+        <ul>
+          ${precos.map((p) => `
+            <li>
+              <label>
+                <input type="checkbox" value="${p.nome}">
+                <span class="item">${p.nome}</span>
+                <span class="pontos"></span>
+                <span class="valor">${dinheiro(p.valor)}</span>
+              </label>
+            </li>`).join("")}
+        </ul>
         <div class="soma">
-          <div aria-live="polite">
-            <span class="resumo"></span>
-            <strong class="total"></strong>
-          </div>
+          <span class="resumo" aria-live="polite"></span>
+          <strong class="total"></strong>
           ${botaoWhatsApp()}
         </div>
       </div>
@@ -58,21 +73,15 @@ SECOES.precos = {
       const total = escolhidos.reduce((s, n) => s + preco(n), 0);
       const nomes = escolhidos.join(", ");
 
-      caixas.forEach((c) => c.closest("tr").classList.toggle("on", c.checked));
+      caixas.forEach((c) => c.closest("li").classList.toggle("on", c.checked));
       secao.querySelector(".resumo").textContent = nomes ? nomes + aviso : "Nenhum serviço selecionado";
-      secao.querySelector(".total").textContent = dinheiro(total);
+      contar(secao.querySelector(".total"), total);
       secao.querySelector(".soma a").href = linkWhatsApp(
         nomes ? `. Serviço: ${nomes}. Total: ${dinheiro(total)}` : ""
       );
     }
 
     caixas.forEach((c) => c.addEventListener("change", () => atualizar(c)));
-    // A linha inteira marca o serviço.
-    secao.querySelectorAll("tbody tr").forEach((linha) =>
-      linha.addEventListener("click", (e) => {
-        if (!e.target.closest("label")) linha.querySelector("input").click();
-      })
-    );
     atualizar();
   },
 };

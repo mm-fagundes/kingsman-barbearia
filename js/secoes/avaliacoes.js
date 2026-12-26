@@ -24,6 +24,7 @@ SECOES.avaliacoes = {
 
     return `
       <div class="w">
+        ${floreio()}
         <div class="topo">
           <div>
             <h2>Quem senta na cadeira, recomenda</h2>

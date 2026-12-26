@@ -12,7 +12,6 @@ const CONFIG = {
   ],
 
   nome: "Kingsman Barbearia",
-  logo: "img/logo.jpg",
   whatsapp: "5512981497117",
   telefone: "(12) 98149-7117",
   mensagem: "Olá! Gostaria de agendar um horário",

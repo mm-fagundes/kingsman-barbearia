@@ -1,54 +1,57 @@
 /* Cores, fontes e peças usadas no site todo. */
-@font-face { font-family: Caslon;  font-weight: 400; font-display: swap; src: url(../fonts/caslon-400.woff2) format("woff2"); }
+@font-face { font-family: Oranienbaum; font-weight: 400; font-display: swap; src: url(../fonts/oranienbaum-400.woff2) format("woff2"); }
 @font-face { font-family: Manrope; font-weight: 400; font-display: swap; src: url(../fonts/manrope-400.woff2) format("woff2"); }
 @font-face { font-family: Manrope; font-weight: 600; font-display: swap; src: url(../fonts/manrope-600.woff2) format("woff2"); }
 
 :root {
-  --bg: #121212;
-  --ouro: #cfb45a;
-  --txt: #efece4;
-  --suave: #a5a29a;
-  --linha: #ffffff1c;
+  --carvao: #141414;
+  --ouro: #e3cb3d;   /* amarelo da logo */
+  --giz: #f4f1e6;
+  --bg: var(--carvao);
+  --txt: var(--giz);
+  --suave: #aaa79c;
+  --linha: #ffffff1f;
+  --acento: var(--ouro);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 73px; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 html, body { overscroll-behavior-y: none; }
-body { background: var(--bg); color: var(--txt); font: 16px/1.7 Manrope, system-ui, sans-serif; padding-top: 73px; }
+body { background: var(--carvao); color: var(--giz); font: 16px/1.7 Manrope, system-ui, sans-serif; overflow-x: hidden; }
 
-h1, h2, h3 { font-family: Caslon, Georgia, serif; font-weight: 400; line-height: 1.2; }
-h1 { font-size: clamp(2.3rem, 5.5vw, 3.8rem); }
-h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
-h3 { font-size: 1.25rem; }
+h1, h2, h3, legend { font-family: Oranienbaum, Georgia, serif; font-weight: 400; line-height: 1.15; }
+h2 { font-size: clamp(2rem, 5vw, 3.4rem); text-transform: uppercase; letter-spacing: .14em; }
+h3 { font-size: 1.4rem; letter-spacing: .04em; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 
-.w { width: min(1120px, 100% - 40px); margin-inline: auto; }
-.btn { display: inline-block; background: var(--ouro); color: #121212; font-weight: 600; padding: 13px 24px; border-radius: 4px; text-align: center; }
-.btn:hover { filter: brightness(1.1); }
-.sec { display: inline-block; border: 1px solid var(--linha); padding: 12px 24px; border-radius: 4px; }
-.link { color: var(--ouro); font-weight: 600; font-size: .93rem; display: inline-block; padding-block: 6px; }
-.intro { color: var(--suave); margin-top: 8px; max-width: 52ch; }
+.w { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.btn, .sec { position: relative; display: inline-block; overflow: hidden; padding: 14px 26px; font-weight: 600; text-align: center; isolation: isolate; }
+.btn { background: var(--ouro); color: #141414; }
+.sec { border: 1px solid currentColor; }
+.btn::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 40%; background: #fff9; transform: skewX(-25deg); transition: left .6s; z-index: -1; }
+.btn:hover::after { left: 130%; }
+.sec::before { content: ""; position: absolute; inset: 0; background: var(--txt); transform: scaleX(0); transform-origin: left; transition: transform .35s; z-index: -1; }
+.sec:hover { color: var(--bg); }
+.sec:hover::before { transform: scaleX(1); }
+.link { color: var(--acento); font-weight: 600; font-size: .93rem; display: inline-block; padding-block: 4px; }
+.intro { color: var(--suave); margin-top: 10px; max-width: 52ch; }
 .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
 
-/* Seções e fundos */
-.bloco { padding-block: 88px; border-top: 1px solid var(--linha); }
-.fundo-grafite { background: #1a1a1a; }
-.fundo-claro { background: #ece6d6; color: #171614; --suave: #55514a; --linha: #00000024; }
-.fundo-claro .link { color: #725a10; }
-.fundo-dourado { background: var(--ouro); color: #121212; --suave: #2b2718; --linha: #121212; }
-.fundo-dourado .link { color: #121212; }
-.fundo-dourado :focus-visible { outline-color: #121212; }
+/* Peças da logo */
+.de-giz { fill: var(--txt); }
+.de-ouro { fill: var(--acento); }
+.floreio { display: block; width: min(300px, 70%); margin-bottom: 18px; }
+.floreio .de-ouro { fill: var(--acento); }
 
-/* Animação de rolagem */
-.rev { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
-.rev.vis { opacity: 1; transform: none; }
+/* Seções e fundos */
+.bloco { position: relative; background: var(--bg); color: var(--txt); padding-block: 110px; }
+.fundo-escuro { --bg: #141414; }
+.fundo-grafite { --bg: #1d1d1c; }
+.fundo-claro { --bg: #ede8d8; --txt: #191815; --suave: #57534a; --linha: #0000002b; --acento: #75610a; }
+.fundo-dourado { --bg: #e3cb3d; --txt: #141414; --suave: #35300f; --linha: #14141455; --acento: #141414; }
 
 @media (max-width: 860px) {
-  .bloco { padding-block: 64px; }
-  .duas { grid-template-columns: 1fr; gap: 40px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .rev { opacity: 1; transform: none; transition: none; }
+  .bloco { padding-block: 72px; }
+  .duas { grid-template-columns: 1fr; gap: 56px; }
 }

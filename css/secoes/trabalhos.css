@@ -1,7 +1,0 @@
-.gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
-.gal img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
-.gal figcaption { margin-top: 12px; display: flex; flex-direction: column; align-items: flex-start; }
-
-@media (max-width: 860px) {
-  .gal { grid-template-columns: 1fr 1fr; }
-}

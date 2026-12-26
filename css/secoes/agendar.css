@@ -1,7 +1,0 @@
-#agendar .intro { margin-bottom: 24px; }
-#agendar form { display: grid; gap: 18px; }
-#agendar label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; }
-#agendar select { font: inherit; color: #171614; background: #fff; border: 1px solid #00000024; border-radius: 4px; padding: 12px; }
-#agendar dl { display: grid; grid-template-columns: 1fr auto; margin-top: 24px; }
-#agendar dt, #agendar dd { padding: 12px 0; border-bottom: 1px solid var(--linha); }
-#agendar dd { text-align: right; }

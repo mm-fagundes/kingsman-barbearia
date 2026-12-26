@@ -9,9 +9,11 @@ ou abrindo o `index.html` no navegador.
 |---|---|
 | Ordem e fundo das seções | `js/config.js`, lista `secoes` |
 | Textos, preços, horários, WhatsApp, avaliações | `js/config.js` |
-| Fotos e logo | pasta `img/` |
+| Fotos | pasta `img/` |
 | Cores | `css/base.css`, bloco `:root` |
-| Layout de uma seção | `css/secoes/` e `js/secoes/` |
+| Animações | `js/efeitos.js` e `css/efeitos.css` |
+| Logo vetorizada | `js/logo.js` (específica de cada cliente) |
+| Layout de uma seção | `css/secoes.css` e `js/secoes/` |
 
 ## Criar uma seção nova
 
@@ -21,7 +23,7 @@ ou abrindo o `index.html` no navegador.
 
 ## Para usar em outro cliente
 
-Além do `config.js` e da pasta `img/`, troque o título e a descrição no
+Além do `config.js` e da pasta `img/`, gere um novo `js/logo.js`, troque o título e a descrição no
 `index.html`, o link dentro de `<noscript>` e os textos fixos das seções.
 
 ## Publicar no GitHub Pages

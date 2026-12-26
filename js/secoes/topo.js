@@ -1,7 +1,8 @@
 SECOES.topo = {
   render: ({ topo, nome }) => `
     <div class="w hero">
-      <div>
+      <div class="hero-marca">
+        ${logoCompleta("logo-grande")}
         <h1>${topo.titulo}</h1>
         <p>${topo.texto}</p>
         <div class="acoes">
@@ -10,23 +11,28 @@ SECOES.topo = {
         </div>
         <p class="status"></p>
       </div>
-      <img class="foto" src="${topo.foto}" alt="Fachada da ${nome}">
+      <div class="vitrine">
+        <div class="janela"><img src="${topo.foto}" alt="Fachada da ${nome}"></div>
+        <div class="selo" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <path id="roda" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" fill="none"/>
+            <text><textPath href="#roda" textLength="278">KINGSMAN ◆ BARBEARIA ◆ SJC ◆ </textPath></text>
+          </svg>
+          ${desenho(["k"], "200 292 50 50", "selo-k")}
+        </div>
+      </div>
+    </div>
+    <div class="faixa" aria-hidden="true">
+      <div>${"<span>Cabelo</span><i></i><span>Barba</span><i></i><span>Sobrancelha</span><i></i>".repeat(6)}</div>
     </div>`,
 
   // Mostra se a barbearia está aberta agora.
-  iniciar(secao, { horarios, fusoHorario }) {
-    const partes = Object.fromEntries(
-      new Intl.DateTimeFormat("en-US", {
-        timeZone: fusoHorario, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23",
-      }).formatToParts(new Date()).map((p) => [p.type, p.value])
-    );
-    const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(partes.weekday);
-    const hora = Number(partes.hour) + Number(partes.minute) / 60;
+  iniciar(secao, { horarios }) {
+    const { dia, hora } = agoraNaBarbearia();
     const hoje = horarios.find((h) => h.dias.includes(dia) && h.abre !== undefined);
     const aberto = hoje && hora >= hoje.abre && hora < hoje.fecha;
-
-    secao.querySelector(".status").textContent = aberto
-      ? `Aberto agora, até as ${hoje.fecha}h`
-      : "Fechado agora. Você pode deixar sua mensagem.";
+    const status = secao.querySelector(".status");
+    status.classList.toggle("aberto", Boolean(aberto));
+    status.textContent = aberto ? `Aberto agora, até as ${hoje.fecha}h` : "Fechado agora. Você pode deixar sua mensagem.";
   },
 };

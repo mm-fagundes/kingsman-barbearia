@@ -1,26 +1,33 @@
-header { position: fixed; top: 0; left: 0; right: 0; height: 73px; z-index: 10; background: #121212; border-bottom: 1px solid var(--linha); }
-.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
-.marca { font: 400 1.3rem/1.2 Caslon, Georgia, serif; }
-nav { display: flex; gap: 28px; align-items: center; font-size: .93rem; white-space: nowrap; }
-nav a:hover, footer a:hover { color: var(--ouro); }
+header { position: fixed; inset: 0 0 auto 0; z-index: 10; background: linear-gradient(#141414, #14141400); transition: background .3s; }
+header.compacto { background: #141414f5; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 84px; transition: height .3s; }
+.compacto .nav { height: 64px; }
+.marca { display: flex; align-items: center; gap: 14px; font: 400 1.15rem Oranienbaum, serif; letter-spacing: .18em; text-transform: uppercase; }
+.marca-k { width: 22px; height: 22px; margin-left: 6px; outline: 1px solid var(--ouro); outline-offset: 5px; rotate: 0deg; }
+nav { display: flex; gap: 26px; align-items: center; font-size: .92rem; white-space: nowrap; }
+nav a:not(.btn) { position: relative; padding-block: 6px; }
+nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ouro); transform: scaleX(0); transition: transform .3s; }
+nav a:hover::after, nav a.ativo::after { transform: scaleX(1) !important; }
 nav .btn { padding: 8px 18px; }
-nav .btn:hover { color: #121212; }
 .agm { display: none; }
-.menu { display: none; background: none; border: 1px solid var(--linha); color: var(--txt); font: inherit; padding: 6px 14px; border-radius: 4px; }
+.menu { display: none; background: none; border: 1px solid var(--linha); color: var(--giz); font: inherit; padding: 6px 14px; }
+.progresso { height: 2px; background: var(--ouro); transform: scaleX(0); transform-origin: left; }
 
-footer { border-top: 1px solid var(--linha); background: #0c0c0c; padding-top: 56px; font-size: .92rem; color: var(--suave); }
-.cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 40px; }
-.cols h3 { color: var(--txt); font-size: 1.05rem; margin-bottom: 12px; }
-.cols a { display: block; padding-block: 2px; }
-.cols img { width: 170px; mix-blend-mode: lighten; }
+footer { background: #0e0e0e; padding-top: 72px; font-size: .92rem; color: var(--suave); }
+.assinatura { display: flex; justify-content: center; padding-bottom: 56px; }
+.logo-rodape { width: min(300px, 80%); }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-bottom: 40px; border-top: 1px solid var(--linha); padding-top: 40px; }
+.cols h3 { color: var(--giz); margin-bottom: 12px; }
+.cols a { display: block; padding-block: 2px; width: fit-content; }
+.cols a:hover { color: var(--ouro); }
 .base { border-top: 1px solid var(--linha); padding-block: 20px; font-size: .85rem; }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .menu { display: block; }
   .agm { display: block; margin-left: auto; padding: 6px 14px; }
   .nav { gap: 10px; }
-  .marca { font-size: 1.05rem; }
-  nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 18px; padding: 24px; background: var(--bg); border-bottom: 1px solid var(--linha); }
+  .marca span { display: none; }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 18px; padding: 24px; background: #141414; border-bottom: 1px solid var(--ouro); }
   nav.aberto { display: flex; }
-  .cols { grid-template-columns: 1fr 1fr; }
+  .cols { grid-template-columns: 1fr; }
 }
