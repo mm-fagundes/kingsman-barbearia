@@ -1,0 +1,57 @@
+/* Cores, fontes e peças usadas no site todo. */
+@font-face { font-family: Oranienbaum; font-weight: 400; font-display: swap; src: url(../fonts/oranienbaum-400.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 400; font-display: swap; src: url(../fonts/manrope-400.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 600; font-display: swap; src: url(../fonts/manrope-600.woff2) format("woff2"); }
+
+:root {
+  --carvao: #181716;
+  --ouro: #ddc06a;   /* dourado champagne da identidade */
+  --giz: #f4f0e4;
+  --bg: var(--carvao);
+  --txt: var(--giz);
+  --suave: #b0a794;
+  --linha: #ffffff1f;
+  --acento: var(--ouro);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html, body { overscroll-behavior-y: none; }
+body { background: var(--carvao); color: var(--giz); font: 16px/1.7 Manrope, system-ui, sans-serif; overflow-x: hidden; }
+
+h1, h2, h3, legend { font-family: Oranienbaum, Georgia, serif; font-weight: 400; line-height: 1.15; }
+h2 { font-size: clamp(2rem, 5vw, 3.4rem); text-transform: uppercase; letter-spacing: .14em; }
+h3 { font-size: 1.4rem; letter-spacing: .04em; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+.w { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.btn, .sec { position: relative; display: inline-block; overflow: hidden; padding: 14px 26px; font-weight: 600; text-align: center; isolation: isolate; }
+.btn { background: var(--ouro); color: var(--carvao); }
+.sec { border: 1px solid currentColor; }
+.btn::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 40%; background: #fff9; transform: skewX(-25deg); transition: left .6s; z-index: -1; }
+.btn:hover::after { left: 130%; }
+.sec::before { content: ""; position: absolute; inset: 0; background: var(--txt); transform: scaleX(0); transform-origin: left; transition: transform .35s; z-index: -1; }
+.sec:hover { color: var(--bg); }
+.sec:hover::before { transform: scaleX(1); }
+.link { color: var(--acento); font-weight: 600; font-size: .93rem; display: inline-block; padding-block: 4px; }
+.intro { color: var(--suave); margin-top: 10px; max-width: 52ch; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+
+/* Peças da logo */
+.de-giz { fill: var(--txt); }
+.de-ouro { fill: var(--acento); }
+.floreio { display: block; width: min(300px, 70%); margin-bottom: 18px; }
+.floreio .de-ouro { fill: var(--acento); }
+
+/* Seções e fundos */
+.bloco { position: relative; background: var(--bg); color: var(--txt); padding-block: 110px; }
+.fundo-escuro { --bg: #181716; }
+.fundo-grafite { --bg: #25211d; }
+.fundo-claro { --bg: #d8cbaa; --txt: #29231b; --suave: #655846; --linha: #00000024; --acento: #806a24; }
+.fundo-dourado { --bg: #cdb56d; --txt: #29231b; --suave: #51472d; --linha: #29231b40; --acento: #29231b; }
+
+@media (max-width: 860px) {
+  .bloco { padding-block: 72px; }
+  .duas { grid-template-columns: 1fr; gap: 56px; }
+}

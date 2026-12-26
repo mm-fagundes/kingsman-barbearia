@@ -1,0 +1,32 @@
+/* Abertura: a logo se desenha */
+.abertura { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: var(--carvao); cursor: pointer; transition: translate .8s cubic-bezier(.7, 0, .2, 1); }
+.abertura.saindo { translate: 0 -100%; }
+.logo-abertura { width: min(440px, 84vw); }
+.abertura .traco { fill: none; stroke-width: .7; stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenhar 1.5s ease forwards; }
+.abertura .traco.de-giz { stroke: var(--giz); }
+.abertura .traco.de-ouro { stroke: var(--ouro); }
+.abertura .cheio { opacity: 0; animation: preencher .8s 1.2s ease forwards; }
+@keyframes desenhar { to { stroke-dashoffset: 0; } }
+@keyframes preencher { to { opacity: 1; } }
+
+/* Revelação na rolagem */
+.rev { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+.rev.vis { opacity: 1; transform: none; }
+.navalha .ampliar { clip-path: polygon(-10% -10%, -10% -10%, -40% 115%, -40% 115%); }
+.navalha.vis .ampliar { clip-path: polygon(-10% -10%, 145% -10%, 115% 115%, -40% 115%); }
+.floreio.abrir { opacity: 0; scale: .3 1; transition: opacity .8s, scale .9s cubic-bezier(.2, .8, .2, 1); }
+.floreio.abrir.vis { opacity: 1; scale: 1 1; }
+
+/* Botão que acompanha a rolagem */
+.flutuante { position: fixed; z-index: 9; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); translate: 0 160%; visibility: hidden; transition: translate .4s, visibility .4s; }
+.flutuante.visivel { translate: 0; visibility: visible; }
+.flutuante .btn { box-shadow: 0 0 0 1px var(--carvao), 0 8px 24px #0008; }
+@media (max-width: 860px) {
+  .flutuante { left: 20px; }
+  .flutuante .btn { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
